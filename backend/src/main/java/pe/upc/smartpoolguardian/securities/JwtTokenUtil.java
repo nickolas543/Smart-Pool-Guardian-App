@@ -21,7 +21,7 @@ public class JwtTokenUtil{
 
     private static final long TOKEN_VALIDITY = 2 * 60 * 60 * 1000; // 2 horas
 
-    @Value("${jwt.secret}")
+    @Value("${JWT_SECRET}")
     private String secret;
 
     //Decode al token para obtener el username
