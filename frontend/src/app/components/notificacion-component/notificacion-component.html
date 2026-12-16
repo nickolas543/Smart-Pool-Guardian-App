@@ -1,0 +1,133 @@
+<div class="app">
+  <app-sidebar-component></app-sidebar-component>
+
+  <div class="main">
+    <app-navbar-component></app-navbar-component>
+
+    <main class="canvas">
+      <link rel="stylesheet" href="./notificacion-component.css">
+      <main class="notif-page">
+        <!-- Encabezado -->
+        <div class="notif-page__header">
+          <div>
+            <h2 class="notif-page__title">Centro de Notificaciones</h2>
+            <p class="notif-page__subtitle">
+              Revisa alertas, advertencias y mensajes informativos de tus piscinas.
+            </p>
+          </div>
+          <div class="notif-page__actions">
+            <button class="btn btn--secondary" (click)="markAllAsRead()">
+              <span class="material-symbols-outlined">done_all</span>
+              Marcar todo como leído
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-bar">
+          <div class="filters-bar__label">
+            <span class="material-symbols-outlined">filter_list</span>
+            Filtros:
+          </div>
+          <div class="filters-bar__selects">
+            <select class="select">
+              <option *ngFor="let option of dateFilters">{{ option }}</option>
+            </select>
+            <select class="select">
+              <option *ngFor="let option of statusFilters">{{ option }}</option>
+            </select>
+            <select class="select">
+              <option *ngFor="let option of typeFilters">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista de notificaciones -->
+        <div class="notif-list">
+          <div
+            class="notif-card"
+            *ngFor="let notification of notifications"
+            [ngClass]="{
+              'notif-card--critical': notification.type === 'critical',
+              'notif-card--warning': notification.type === 'warning',
+              'notif-card--info': notification.type === 'info',
+              'notif-card--read': notification.read,
+            }"
+          >
+            <button
+              class="notif-card__dismiss"
+              title="Marcar como leído"
+              *ngIf="!notification.read"
+              (click)="markAsRead(notification)"
+            >
+              <span class="material-symbols-outlined">check_circle</span>
+            </button>
+
+            <div class="notif-card__body">
+              <div class="notif-card__icon" [ngClass]="'notif-card__icon--' + notification.type">
+                <span class="material-symbols-outlined fill">{{ notification.icon }}</span>
+              </div>
+
+              <div class="notif-card__content">
+                <div class="notif-card__top">
+                  <div class="notif-card__title-row">
+                    <h3 class="notif-card__title">{{ notification.title }}</h3>
+                    <span
+                      class="notif-card__dot"
+                      *ngIf="!notification.read"
+                      [ngClass]="'notif-card__dot--' + notification.type"
+                    ></span>
+                  </div>
+                  <span class="notif-card__time">{{ notification.time }}</span>
+                </div>
+
+                <p class="notif-card__message">
+                  <ng-container *ngIf="notification.messageHighlight">
+                    <span class="notif-card__message-highlight">{{
+                      notification.messageHighlight
+                    }}</span>
+                  </ng-container>
+                  {{ notification.message }}
+                </p>
+
+                <div class="notif-card__tags">
+                  <span
+                    class="tag"
+                    *ngFor="let tag of notification.tags"
+                    [ngClass]="'tag--' + tag.variant"
+                  >
+                    <span class="material-symbols-outlined">{{ tag.icon }}</span>
+                    {{ tag.label }}
+                  </span>
+                  <a
+                    class="notif-card__link"
+                    *ngIf="notification.link"
+                    [href]="notification.link.url"
+                  >
+                    {{ notification.link.label }}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paginación -->
+        <div class="pagination">
+          <nav class="pagination__nav">
+            <button class="pagination__arrow" disabled>
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button class="pagination__page pagination__page--active">1</button>
+            <button class="pagination__page">2</button>
+            <button class="pagination__page">3</button>
+            <span class="pagination__dots">...</span>
+            <button class="pagination__arrow">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </nav>
+        </div>
+      </main>
+    </main>
+  </div>
+</div>

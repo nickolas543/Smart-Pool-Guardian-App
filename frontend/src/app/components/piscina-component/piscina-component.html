@@ -1,0 +1,140 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="./piscina-component.css">
+
+<h2 class="sr-only">Gestión de Piscinas — monitoreo en tiempo real y administración de activos.</h2>
+
+<div class="app">
+
+  <app-sidebar-component></app-sidebar-component>
+
+  <div class="main">
+
+    <app-navbar-component></app-navbar-component>
+
+    <main class="canvas">
+
+      <div class="phdr">
+        <div class="phdr-l">
+          <h1>Gestión de Piscinas</h1>
+          <p>Monitoreo en tiempo real y administración de activos.</p>
+        </div>
+        <div class="phdr-r">
+          <button class="btn-add" (click)="abrirModal()">
+            <i class="ti ti-plus" aria-hidden="true"></i> Registrar piscina
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <button class="f-alert" routerLink="/mediciones" routerLinkActive="on">
+          <i class="ti ti-temperature" aria-hidden="true"></i>
+          <span>Ver Detalles de Medición</span>
+        </button>
+      </div>
+
+      <div class="pgrid">
+
+        @for (p of piscinas(); track $index) {
+          <div class="pcard"
+               >
+
+            
+
+            <div class="pc-name">{{ p.nombre }}</div>
+
+            <div class="pc-temp" [class.alerta]="p.estado === 'alerta'">
+              <span class="pc-temp-v">{{ p.volumen| number:'1.1-1' }}</span>
+              <span class="pc-temp-u">m³</span>
+            </div>
+
+           
+
+            
+
+            <div class="pc-foot">
+              <button class="pc-iconbtn" (click)="eliminar(p.piscinaId)" aria-label="Eliminar"><i class="ti ti-trash" aria-hidden="true"></i></button>
+            </div>
+
+          </div>
+        }
+
+        @if (piscinas().length === 0) {
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #9ab5cc; font-size: 14px;">
+            No hay piscinas registradas
+          </div>
+        }
+
+      </div>
+
+      <div class="bottom-row">
+
+        <div class="summary-card">
+          <div class="summary-info">
+            <h3>Resumen General</h3>
+            <p>Estado global de los activos monitoreados en la red actual.</p>
+            <div class="summary-stats">
+              <div class="stat">
+                <div class="stat-num">{{ resumen.total }}</div>
+                <div class="stat-lbl">Total<br>Piscinas</div>
+              </div>
+              <div class="stat-div"></div>
+              <div class="stat">
+                <div class="stat-num red">{{ resumen.critico }}</div>
+                <div class="stat-lbl">Crítico</div>
+              </div>
+              <div class="stat-div"></div>
+              <div class="stat">
+                <div class="stat-num amber">{{ resumen.atencion }}</div>
+                <div class="stat-lbl">Atención</div>
+              </div>
+            </div>
+          </div>
+          <div class="summary-map">
+            <i class="ti ti-map-pin pin red" aria-hidden="true"></i>
+            <i class="ti ti-map-pin pin dark" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="install-card" (click)="abrirModal()">
+          <div class="install-plus"><i class="ti ti-plus" aria-hidden="true"></i></div>
+          <div class="install-title">Nueva Instalación</div>
+          <div class="install-desc">Agregue un nuevo sensor o piscina a la red.</div>
+        </div>
+
+      </div>
+
+    </main>
+    <div class="foot">© 2024 Smart Pool Guardian — Todos los derechos reservados</div>
+  </div>
+</div>
+
+@if (mostrarModal()) {
+  <div class="modal-overlay" (click)="cerrarModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-hdr">
+        <h2>Registrar Piscina</h2>
+        <button class="modal-close" (click)="cerrarModal()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Nombre de la piscina</label>
+          <input type="text" [(ngModel)]="form.nombrePiscina" placeholder="Ej: Piscina Principal" />
+        </div>
+        <div class="modal-field">
+          <label>Volumen (m³)</label>
+          <input type="number" [(ngModel)]="form.volumen" placeholder="Ej: 50" />
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn-cancel" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn-save" (click)="registrar()">Guardar</button>
+      </div>
+
+    </div>
+  </div>
+}
