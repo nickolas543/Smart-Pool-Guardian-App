@@ -103,7 +103,7 @@ public class    WebSecurityConfig {
 
                         .anyRequest().authenticated()//Aca indica que cualquier otro endpoint es por autenticacion
                 )
-                .httpBasic(Customizer.withDefaults())//Segun gpt esto no sirve xd
+                .httpBasic(Customizer.withDefaults())
                 .formLogin(AbstractHttpConfigurer::disable)//Desactiva la pag de login automatica
                 .exceptionHandling(e -> e.authenticationEntryPoint(jwtAuthenticationEntryPoint))
                 .sessionManagement(Customizer.withDefaults());//Queda en revision esto

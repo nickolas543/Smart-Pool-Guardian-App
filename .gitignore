@@ -1,0 +1,19 @@
+# Private settings
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+application-local.properties
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+target/
+
+# Editors and system files
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
